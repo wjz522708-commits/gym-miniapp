@@ -1,0 +1,84 @@
+<view class="page profile">
+    <!-- 顶部绿色区 -->
+    <view class="pf-head" style="padding-top: {{statusBar}}px">
+        <view class="pf-loc">
+            <view class="pin"></view>
+            <text class="pf-loc-text">{{gym.fullName}}</text>
+            <text class="pf-loc-arrow">▾</text>
+        </view>
+
+        <view class="pf-user">
+            <view class="avatar">{{memberInitial}}</view>
+            <view class="pf-info">
+                <view class="pf-name-row">
+                    <text class="pf-name">{{memberName}}</text>
+                    <text class="pf-edit" wx:if="{{signedIn}}">✎</text>
+                </view>
+                <text class="pf-phone">{{phoneText}}</text>
+            </view>
+            <view class="pf-badge {{signedIn ? '' : 'is-off'}}">{{signedIn ? '状态正常' : '未登录'}}</view>
+        </view>
+
+        <view class="pf-stats">
+            <view class="pf-stat">
+                <text class="pf-stat-num">{{entryCount}}</text>
+                <text class="pf-stat-label">入场次数</text>
+            </view>
+            <view class="pf-stat">
+                <text class="pf-stat-num">{{trainCount}}</text>
+                <text class="pf-stat-label">训练次数</text>
+            </view>
+            <view class="pf-stat" bindtap="goMember">
+                <text class="pf-stat-num">{{cardCount}}</text>
+                <text class="pf-stat-label">会员卡</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="pf-body">
+        <!-- 我的卡包 -->
+        <view class="wallet">
+            <view class="wallet-head">
+                <text class="wallet-title">我的卡包</text>
+                <text class="wallet-more" bindtap="goMember">更多</text>
+            </view>
+            <view class="wallet-card" bindtap="goMember">
+                <view class="wc-main">
+                    <text class="wc-name">{{membership.has ? membership.planName : '还没有会员卡'}}</text>
+                    <text class="wc-type">{{membership.has ? cardType : '未开卡'}}</text>
+                </view>
+                <view class="wc-side">
+                    <view class="wc-tag {{membership.active ? '' : 'is-off'}}">
+                        {{membership.active ? '已开卡' : (membership.has ? '已过期' : '去开通')}}
+                    </view>
+                    <view class="wc-exp" wx:if="{{membership.active}}">截至：{{membership.expiresAt}}</view>
+                    <text class="wc-exp" wx:else>24 小时随时进馆</text>
+                </view>
+            </view>
+        </view>
+
+        <!-- 功能宫格 -->
+        <view class="grid-card">
+            <view
+                class="grid-item"
+                wx:for="{{entries}}"
+                wx:key="key"
+                data-key="{{item.key}}"
+                bindtap="onTapEntry"
+            >
+                <image class="grid-icon" src="/assets/img/{{item.icon}}.png" mode="aspectFit" />
+                <text class="grid-text">{{item.text}}</text>
+            </view>
+        </view>
+
+        <!-- 未登录提示 -->
+        <view class="login-block" wx:if="{{!signedIn}}">
+            <text class="login-title">登录后同步你的会员卡</text>
+            <text class="login-desc">微信一键登录或用手机号验证码，会员卡、训练记录、体测数据都按账号保存。</text>
+            <view class="btn-primary login-btn" bindtap="toggleLogin">{{showLogin ? '收起' : '微信 / 手机号登录'}}</view>
+            <view class="login-panel-wrap" wx:if="{{showLogin}}">
+                <login-panel bind:signedin="onSignedIn" />
+            </view>
+        </view>
+    </view>
+</view>

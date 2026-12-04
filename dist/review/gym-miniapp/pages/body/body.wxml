@@ -1,0 +1,134 @@
+<view class="screen">
+    <view class="head">
+        <text class="eyebrow">BODY TEST</text>
+        <text class="h1">体测记录</text>
+        <text class="sub">每次记录三项核心数据，变化趋势比单次数字更有意义</text>
+    </view>
+
+    <!-- 最新一次 -->
+    <view class="latest" wx:if="{{latest}}">
+        <view class="latest-head">
+            <text class="latest-date">{{latest.date}} 测量</text>
+            <text class="latest-note" wx:if="{{latest.note}}">{{latest.note}}</text>
+        </view>
+        <view class="metrics">
+            <view class="metric">
+                <view class="metric-value">
+                    <text class="metric-num">{{latest.weight === null ? '—' : latest.weight}}</text>
+                    <text class="metric-unit">kg</text>
+                </view>
+                <text class="metric-label">体重</text>
+                <text class="metric-delta is-{{deltas.weight.dir}}">{{deltas.weight.text}}</text>
+            </view>
+            <view class="metric">
+                <view class="metric-value">
+                    <text class="metric-num">{{latest.fat === null ? '—' : latest.fat}}</text>
+                    <text class="metric-unit">%</text>
+                </view>
+                <text class="metric-label">体脂率</text>
+                <text class="metric-delta is-{{deltas.fat.dir}}">{{deltas.fat.text}}</text>
+            </view>
+            <view class="metric">
+                <view class="metric-value">
+                    <text class="metric-num">{{latest.muscle === null ? '—' : latest.muscle}}</text>
+                    <text class="metric-unit">kg</text>
+                </view>
+                <text class="metric-label">肌肉量</text>
+                <text class="metric-delta is-{{deltas.muscle.dir}}">{{deltas.muscle.text}}</text>
+            </view>
+        </view>
+        <text class="delta-note">较上次的变化，涨或降不代表好坏，看你要练什么</text>
+    </view>
+
+    <view class="empty-latest" wx:else>
+        <text class="empty-title">还没有体测记录</text>
+        <text class="empty-desc">记下第一次，后面才有对比</text>
+    </view>
+
+    <!-- 趋势 -->
+    <block wx:if="{{chart.length > 1}}">
+        <view class="section-head">
+            <text class="section-title">体重趋势</text>
+            <text class="muted small">最近 {{chart.length}} 次</text>
+        </view>
+        <view class="card chart-card">
+            <view class="chart">
+                <view class="bar-item" wx:for="{{chart}}" wx:key="id">
+                    <text class="bar-value">{{item.weight === null ? '—' : item.weight}}</text>
+                    <view class="bar-space">
+                        <view class="bar" style="height: {{item.height}}%"></view>
+                    </view>
+                    <text class="bar-label">{{item.short}}</text>
+                </view>
+            </view>
+        </view>
+    </block>
+
+    <!-- 新增 -->
+    <view class="section-head">
+        <text class="section-title">记录一次</text>
+        <text class="section-link" bindtap="toggleForm">{{formOpen ? '收起' : '展开'}}</text>
+    </view>
+
+    <view class="card form" wx:if="{{formOpen}}">
+        <view class="field">
+            <text class="field-label">测量日期</text>
+            <picker mode="date" value="{{form.test_date}}" bindchange="onDateChange">
+                <view class="field-picker">{{form.test_date}}</view>
+            </picker>
+        </view>
+        <view class="divider"></view>
+        <view class="field">
+            <text class="field-label">体重 kg</text>
+            <input class="field-input" type="digit" placeholder="如 68.5" placeholder-class="ph" value="{{form.weight}}" bindinput="onWeightInput" />
+        </view>
+        <view class="divider"></view>
+        <view class="field">
+            <text class="field-label">体脂率 %</text>
+            <input class="field-input" type="digit" placeholder="选填，如 18.2" placeholder-class="ph" value="{{form.fat}}" bindinput="onFatInput" />
+        </view>
+        <view class="divider"></view>
+        <view class="field">
+            <text class="field-label">肌肉量 kg</text>
+            <input class="field-input" type="digit" placeholder="选填，如 32.4" placeholder-class="ph" value="{{form.muscle}}" bindinput="onMuscleInput" />
+        </view>
+        <view class="divider"></view>
+        <view class="field">
+            <text class="field-label">备注</text>
+            <input class="field-input" placeholder="选填，如 早上空腹" placeholder-class="ph" value="{{form.note}}" bindinput="onNoteInput" />
+        </view>
+        <button class="btn-primary save-btn" bindtap="handleSave">{{saving ? '保存中…' : '保存'}}</button>
+    </view>
+
+    <button class="btn-ghost open-btn" wx:else bindtap="toggleForm">记录一次体测</button>
+
+    <!-- 历史 -->
+    <block wx:if="{{history.length}}">
+        <view class="section-head">
+            <text class="section-title">历史记录</text>
+            <text class="muted small">{{history.length}} 次</text>
+        </view>
+        <view class="card history">
+            <view class="h-row" wx:for="{{history}}" wx:key="id" data-id="{{item.id}}" bindlongpress="handleDelete">
+                <text class="h-date">{{item.date}}</text>
+                <view class="h-values">
+                    <text class="h-value">{{item.weight === null ? '—' : item.weight}}<text class="h-unit">kg</text></text>
+                    <text class="h-value">{{item.fat === null ? '—' : item.fat}}<text class="h-unit">%</text></text>
+                    <text class="h-value">{{item.muscle === null ? '—' : item.muscle}}<text class="h-unit">kg</text></text>
+                </view>
+            </view>
+        </view>
+        <text class="longpress-tip">长按记录可删除</text>
+    </block>
+
+    <view class="state-block" wx:if="{{!signedIn && !checking}}">
+        <text class="state-title">登录后记录体测</text>
+        <text class="state-desc">数据跟着账号走，换手机也看得到</text>
+        <button class="btn-ghost login-btn" bindtap="goProfile">去登录</button>
+    </view>
+
+    <view class="state-block" wx:if="{{error}}">
+        <text class="state-title">数据没加载出来</text>
+        <text class="state-desc">{{error}}</text>
+    </view>
+</view>

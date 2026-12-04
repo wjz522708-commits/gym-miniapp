@@ -1,0 +1,171 @@
+<view class="page">
+    <!-- 门店实景 -->
+    <view class="hero">
+        <image class="hero-img" src="/assets/img/store.jpg" mode="aspectFill" />
+        <view class="hero-shade"></view>
+        <view class="hero-nav" style="padding-top: {{statusBar}}px">
+            <view class="hero-bar">
+                <view class="hero-loc">
+                    <view class="pin"></view>
+                    <text class="hero-loc-text">{{gym.fullName}}</text>
+                </view>
+                <view class="hero-me" bindtap="goProfile">
+                    <view class="hero-avatar">{{memberInitial}}</view>
+                    <text class="hero-me-name">{{signedIn ? memberName : '登录'}}</text>
+                    <text class="hero-me-arrow">›</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 门店信息 -->
+    <view class="store-card">
+        <view class="store-head">
+            <text class="store-name">{{gym.fullName}}</text>
+            <view class="pill pill-primary" bindtap="handleGuide">到店指引</view>
+        </view>
+        <view class="store-addr">
+            <view class="addr-dot"></view>
+            <text class="addr-text">{{gym.address}}</text>
+            <view class="pill pill-primary addr-distance" bindtap="onTapDistance">{{distanceText}}</view>
+        </view>
+        <view class="quick-row">
+            <view class="quick" bindtap="handleFirstVisit">
+                <image class="quick-icon" src="/assets/img/qa-book.png" mode="aspectFit" />
+                <text class="quick-text">首次进店</text>
+            </view>
+            <view class="quick" bindtap="handleFace">
+                <image class="quick-icon" src="/assets/img/qa-face.png" mode="aspectFit" />
+                <text class="quick-text">录入人脸</text>
+            </view>
+            <view class="quick" bindtap="handleVoucher">
+                <image class="quick-icon" src="/assets/img/qa-qr.png" mode="aspectFit" />
+                <text class="quick-text">验券核销</text>
+            </view>
+            <view class="quick" bindtap="goProfile">
+                <image class="quick-icon" src="/assets/img/g-person.png" mode="aspectFit" />
+                <text class="quick-text">个人中心</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 动态入场码 -->
+    <view class="entry">
+        <view class="entry-main">
+            <text class="entry-label">动态入场码 · {{gym.gate}}</text>
+            <view class="entry-code">
+                <text class="entry-code-part">{{codeHead}}</text>
+                <text class="entry-code-part">{{codeTail}}</text>
+            </view>
+            <text class="entry-hint">{{codeRemain}} 秒后自动刷新</text>
+        </view>
+        <view class="entry-side">
+            <view class="entry-btn" bindtap="handleEnter">{{entering ? '记录中…' : '记录入场'}}</view>
+            <text class="entry-state">
+                {{membership.active ? membership.planName + ' · 剩 ' + membership.remainDays + ' 天' : '未开通会员'}}
+            </text>
+        </view>
+    </view>
+
+    <!-- 会员卡 -->
+    <view class="sec-head">
+        <text class="sec-title">会员卡</text>
+        <text class="sec-more" bindtap="goMember">更多</text>
+    </view>
+    <scroll-view class="plan-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <view
+            class="plan-card"
+            wx:for="{{plans}}"
+            wx:key="code"
+            data-code="{{item.code}}"
+            bindtap="buyPlan"
+        >
+            <text class="plan-title">{{item.title}}</text>
+            <view class="plan-price" wx:if="{{!review}}">
+                <text class="plan-rmb">¥</text>
+                <text class="plan-num">{{item.priceText}}</text>
+            </view>
+            <view class="plan-buy">{{review ? '到店咨询' : (payReady ? '立即购买' : '到店开通')}}</view>
+        </view>
+    </scroll-view>
+
+    <!-- 门店动态 -->
+    <view class="sec-head">
+        <text class="sec-title">门店动态</text>
+        <text class="sec-more" bindtap="callGym">联系门店</text>
+    </view>
+    <view class="notice-card">
+        <view class="notice-item" wx:for="{{notices}}" wx:key="*this">
+            <view class="notice-dot"></view>
+            <text class="notice-text">{{item}}</text>
+        </view>
+        <view class="notice-foot" bindtap="goExercise">
+            <text>今天练什么？去动作库看看</text>
+            <text class="notice-arrow">›</text>
+        </view>
+    </view>
+
+    <!-- 首次进店：推荐会员卡 + 推荐助教 -->
+    <view class="welcome-mask" wx:if="{{showWelcome}}" bindtap="closeWelcome">
+        <view class="welcome" catchtap="noop">
+            <view class="welcome-cover">
+                <image class="welcome-img" src="/assets/img/store.jpg" mode="aspectFill" />
+                <view class="welcome-shade"></view>
+                <view class="welcome-cover-text">
+                    <text class="welcome-kicker">首次进店</text>
+                    <text class="welcome-title">先给你配张卡，再配个人带你</text>
+                </view>
+            </view>
+
+            <view class="welcome-body">
+                <view class="welcome-sec">
+                    <text class="welcome-sec-title">推荐会员卡</text>
+                    <text class="welcome-sec-more" bindtap="welcomeBuyPlan">全部套餐 ›</text>
+                </view>
+
+                <view class="welcome-plan" bindtap="welcomeBuyPlan">
+                    <view class="welcome-plan-main">
+                        <view class="welcome-plan-tag" wx:if="{{!review}}">新人专享 · 立省 {{welcomePlan.saveText}} 元</view>
+                        <view class="welcome-plan-tag" wx:else>新手推荐</view>
+                        <text class="welcome-plan-name">{{welcomePlan.name}}</text>
+                        <text class="welcome-plan-desc">{{welcomePlan.desc}}</text>
+                    </view>
+                    <view class="welcome-plan-side">
+                        <view class="welcome-price" wx:if="{{!review}}">
+                            <text class="welcome-rmb">¥</text>
+                            <text class="welcome-num">{{welcomePlan.priceText}}</text>
+                        </view>
+                        <text class="welcome-origin" wx:if="{{!review && welcomePlan.originText}}">原价 ¥{{welcomePlan.originText}}</text>
+                        <view class="welcome-plan-btn">{{review ? '到店咨询' : (payReady ? '去开卡' : '到店开卡')}}</view>
+                    </view>
+                </view>
+
+                <view class="welcome-sec">
+                    <text class="welcome-sec-title">推荐助教</text>
+                    <text class="welcome-sec-more" bindtap="welcomeGoCoaches">全部助教 ›</text>
+                </view>
+
+                <scroll-view class="welcome-coach-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+                    <view
+                        class="welcome-coach"
+                        wx:for="{{welcomeCoaches}}"
+                        wx:key="id"
+                        data-id="{{item.id}}"
+                        bindtap="welcomeGoCoach"
+                    >
+                        <view class="welcome-coach-avatar" style="background: {{item.accent}}">{{item.initial}}</view>
+                        <text class="welcome-coach-name">{{item.name}}</text>
+                        <text class="welcome-coach-title">{{item.title}}</text>
+                        <text class="welcome-coach-reason">{{item.reason}}</text>
+                        <view class="welcome-coach-btn">看档期</view>
+                    </view>
+                </scroll-view>
+            </view>
+
+            <view class="welcome-foot">
+                <text class="welcome-later" bindtap="closeWelcome">先自己逛逛</text>
+                <view class="welcome-go" bindtap="welcomeBuyPlan">{{review ? '到店咨询会员卡' : (payReady ? '¥' + welcomePlan.priceText + ' 开卡进馆' : '到店开卡 ¥' + welcomePlan.priceText)}}</view>
+            </view>
+        </view>
+    </view>
+</view>

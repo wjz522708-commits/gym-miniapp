@@ -1,0 +1,403 @@
+.checkout {
+    min-height: 100vh;
+    padding: 24rpx 24rpx 240rpx;
+    background: #f4f7fb;
+}
+
+/* 金额头 */
+.co-head {
+    padding: 36rpx 32rpx 40rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #2b8cff 0%, #1a73ff 60%, #1554c0 100%);
+    box-shadow: 0 12rpx 30rpx rgba(26, 115, 255, 0.24);
+}
+
+.co-head-label {
+    display: block;
+    font-size: 26rpx;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.co-head-amount {
+    display: flex;
+    align-items: baseline;
+    margin-top: 10rpx;
+    color: #ffffff;
+}
+
+.co-rmb {
+    font-size: 34rpx;
+    font-weight: 700;
+}
+
+.co-num {
+    font-size: 76rpx;
+    font-weight: 800;
+    letter-spacing: -2rpx;
+}
+
+.co-head-range {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 23rpx;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 信息卡 */
+.co-card {
+    margin-top: 20rpx;
+    padding: 6rpx 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.co-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid #f4f7fb;
+}
+
+.co-row:last-child {
+    border-bottom: none;
+}
+
+.co-row-label {
+    flex: none;
+    width: 120rpx;
+    font-size: 25rpx;
+    color: #8b949e;
+}
+
+.co-row-value {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    font-size: 25rpx;
+    line-height: 1.5;
+    color: #101a26;
+}
+
+/* 支付方式 */
+.co-sec {
+    display: block;
+    margin: 30rpx 0 14rpx;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.co-pay {
+    display: flex;
+    align-items: center;
+    padding: 26rpx 0;
+    border-bottom: 1rpx solid #f4f7fb;
+}
+
+.co-pay:last-child {
+    border-bottom: none;
+}
+
+.co-pay.is-off {
+    opacity: 0.55;
+}
+
+.co-pay-icon {
+    flex: none;
+    width: 64rpx;
+    height: 64rpx;
+    margin-right: 20rpx;
+    border-radius: 16rpx;
+    text-align: center;
+    line-height: 64rpx;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.co-icon-wx {
+    background: #07c160;
+}
+
+.co-pay-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.co-pay-name {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #101a26;
+}
+
+.co-pay-desc {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 21rpx;
+    color: #8b949e;
+}
+
+.co-check {
+    flex: none;
+    width: 40rpx;
+    height: 40rpx;
+    margin-left: 16rpx;
+    border-radius: 50%;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 24rpx;
+    font-weight: 700;
+    text-align: center;
+    line-height: 40rpx;
+}
+
+/* 提示 */
+.co-error {
+    display: block;
+    margin-top: 20rpx;
+    padding: 18rpx 22rpx;
+    border-radius: 14rpx;
+    background: #fdecea;
+    font-size: 23rpx;
+    line-height: 1.5;
+    color: #c0392b;
+}
+
+.co-tip {
+    margin-top: 24rpx;
+    font-size: 22rpx;
+    line-height: 1.6;
+    color: #a8b0b9;
+    text-align: center;
+}
+
+/* 支付结果待确认 */
+.co-pending {
+    margin-top: 20rpx;
+    padding: 24rpx 26rpx;
+    border-radius: 18rpx;
+    background: #fff6e8;
+    border: 1rpx solid #ffe3ba;
+}
+
+.co-pending-title {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #8a5a10;
+}
+
+.co-pending-desc {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    line-height: 1.6;
+    color: #8a5a10;
+}
+
+.co-pending-btn {
+    margin-top: 18rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #ffffff;
+    border: 1rpx solid #ffd9a3;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #8a5a10;
+}
+
+/* 底部支付条 */
+.co-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+    background: #ffffff;
+    box-shadow: 0 -6rpx 24rpx rgba(10, 22, 38, 0.08);
+}
+
+.co-bar-price {
+    display: flex;
+    align-items: baseline;
+    color: #e2452f;
+}
+
+.co-bar-rmb {
+    font-size: 24rpx;
+    font-weight: 700;
+}
+
+.co-bar-num {
+    font-size: 48rpx;
+    font-weight: 800;
+    letter-spacing: -1rpx;
+}
+
+.co-bar-btn {
+    flex: 1;
+    margin-left: 28rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 700;
+    box-shadow: 0 10rpx 24rpx rgba(26, 115, 255, 0.28);
+}
+
+.co-bar-btn.is-busy {
+    opacity: 0.7;
+}
+
+/* 成功态 */
+.co-done {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 48rpx;
+    background: rgba(8, 16, 28, 0.5);
+}
+
+.co-done-card {
+    width: 100%;
+    padding: 48rpx 40rpx 36rpx;
+    border-radius: 28rpx;
+    background: #ffffff;
+    text-align: center;
+}
+
+.co-done-icon {
+    width: 108rpx;
+    height: 108rpx;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #e9f8ef;
+    text-align: center;
+    line-height: 108rpx;
+    font-size: 52rpx;
+    font-weight: 700;
+    color: #1a9b52;
+}
+
+.co-done-title {
+    display: block;
+    margin-top: 22rpx;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.co-done-sub {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    line-height: 1.6;
+    color: #5a636d;
+}
+
+.co-done-order {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #a8b0b9;
+}
+
+.co-done-btn {
+    margin-top: 34rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 29rpx;
+    font-weight: 700;
+}
+
+.co-done-back {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 24rpx;
+    color: #8b949e;
+}
+
+/* 到店办理 */
+.co-offline {
+    margin-top: 20rpx;
+    padding: 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.co-offline-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.co-offline-desc {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    line-height: 1.65;
+    color: #6b7683;
+}
+
+.co-offline-row {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 18rpx;
+}
+
+.co-offline-label {
+    flex: none;
+    width: 88rpx;
+    font-size: 24rpx;
+    color: #8b949e;
+}
+
+.co-offline-value {
+    flex: 1;
+    font-size: 24rpx;
+    line-height: 1.6;
+    color: #101a26;
+}
+
+.co-offline-actions {
+    display: flex;
+    margin-top: 26rpx;
+}
+
+.co-offline-btn {
+    flex: 1;
+    height: 84rpx;
+    line-height: 84rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 27rpx;
+    font-weight: 700;
+}
+
+.co-offline-btn.is-ghost {
+    margin-left: 16rpx;
+    background: #eef4ff;
+    color: #1554c0;
+}

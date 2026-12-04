@@ -1,0 +1,61 @@
+<view class="exercise">
+    <view class="ex-head" style="padding-top: {{statusBar}}px">
+        <view class="ex-title-row">
+            <text class="ex-title">动作</text>
+            <text class="ex-train" bindtap="goTraining">去训练</text>
+        </view>
+        <view class="ex-search">
+            <view class="search-icon"></view>
+            <input
+                class="search-input"
+                value="{{keyword}}"
+                placeholder="搜索器械/动作"
+                placeholder-class="search-ph"
+                confirm-type="search"
+                bindinput="onSearch"
+            />
+            <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">×</text>
+        </view>
+    </view>
+
+    <view class="ex-body">
+        <scroll-view class="cat-list" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+            <view
+                class="cat {{activeCat === item.key && !searching ? 'is-on' : ''}}"
+                wx:for="{{categories}}"
+                wx:key="key"
+                data-key="{{item.key}}"
+                bindtap="switchCat"
+            >
+                <text class="cat-text">{{item.name}}</text>
+            </view>
+        </scroll-view>
+
+        <scroll-view class="move-list" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+            <view class="move-head" wx:if="{{searching}}">
+                <text class="move-head-text">搜索结果 · {{resultCount}} 个</text>
+            </view>
+            <view class="move-head" wx:else>
+                <text class="move-head-text">{{activeName}}</text>
+            </view>
+
+            <view class="move-grid" wx:if="{{moves.length > 0}}">
+                <view
+                    class="move-card"
+                    wx:for="{{moves}}"
+                    wx:key="id"
+                    data-id="{{item.id}}"
+                    bindtap="openMove"
+                >
+                    <image class="move-img" src="{{item.img}}" mode="aspectFit" />
+                    <text class="move-name">{{item.name}}</text>
+                </view>
+            </view>
+
+            <view class="empty" wx:else>
+                <text class="empty-title">没找到相关动作</text>
+                <text class="empty-desc">换个器械名试试，比如「哑铃」「跑步机」</text>
+            </view>
+        </scroll-view>
+    </view>
+</view>

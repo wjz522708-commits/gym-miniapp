@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "入场记录",
+  "navigationBarBackgroundColor": "#1a73ff",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}

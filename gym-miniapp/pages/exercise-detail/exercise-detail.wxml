@@ -1,0 +1,50 @@
+<view class="page-plain detail" wx:if="{{move}}">
+    <view class="figure">
+        <image class="figure-img" src="{{move.img}}" mode="aspectFit" />
+    </view>
+
+    <view class="head">
+        <text class="name">{{move.name}}</text>
+        <view class="tags">
+            <view class="pill pill-soft">{{move.part}}</view>
+            <view class="pill pill-line">{{move.gear}}</view>
+            <view class="pill pill-line">{{move.level}}</view>
+        </view>
+    </view>
+
+    <view class="param-card">
+        <view class="param">
+            <text class="param-value">{{move.sets}}</text>
+            <text class="param-label">建议组数</text>
+        </view>
+        <view class="param-line"></view>
+        <view class="param">
+            <text class="param-value">{{move.reps}}</text>
+            <text class="param-label">每组次数</text>
+        </view>
+        <view class="param-line"></view>
+        <view class="param">
+            <text class="param-value">60 秒</text>
+            <text class="param-label">组间休息</text>
+        </view>
+    </view>
+
+    <view class="block">
+        <text class="block-title">动作要领</text>
+        <view class="step" wx:for="{{move.steps}}" wx:key="*this">
+            <text class="step-no">{{index + 1}}</text>
+            <text class="step-text">{{item}}</text>
+        </view>
+    </view>
+
+    <view class="tip">
+        <text class="tip-label">注意</text>
+        <text class="tip-text">{{move.tip}}</text>
+    </view>
+
+    <view class="bottom-bar">
+        <view class="btn-primary {{saving ? 'is-busy' : ''}}" bindtap="handleRecord">
+            {{saving ? '记录中…' : '记录一组训练'}}
+        </view>
+    </view>
+</view>

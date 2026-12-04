@@ -1,0 +1,75 @@
+<view class="store">
+    <!-- 门店实景 -->
+    <view class="st-hero">
+        <image class="st-hero-img" src="/assets/img/store.jpg" mode="aspectFill" />
+        <view class="st-hero-shade"></view>
+        <view class="st-hero-text">
+            <text class="st-hero-name">{{gym.fullName}}</text>
+            <view class="st-tags">
+                <text class="st-tag">{{gym.openAllDay ? '24 小时自助' : '按时段开放'}}</text>
+                <text class="st-tag st-tag-distance" bindtap="onTapDistance">{{distanceText}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="st-card">
+        <view class="st-row" bindtap="copyAddress">
+            <text class="st-row-label">地址</text>
+            <text class="st-row-value">{{gym.address}}</text>
+            <text class="st-row-action">复制</text>
+        </view>
+        <view class="st-row">
+            <text class="st-row-label">营业</text>
+            <text class="st-row-value">{{gym.hours}}</text>
+        </view>
+        <view class="st-row" bindtap="callGym">
+            <text class="st-row-label">电话</text>
+            <text class="st-row-value">{{phoneText}}</text>
+            <text class="st-row-action">拨打</text>
+        </view>
+        <view class="st-row" bindtap="copyWifi">
+            <text class="st-row-label">WIFI</text>
+            <text class="st-row-value">Wenge-Gym</text>
+            <text class="st-row-action">复制</text>
+        </view>
+    </view>
+
+    <!-- 区域设施 -->
+    <view class="st-sec-title">场馆区域</view>
+    <view class="st-card">
+        <view class="st-area" wx:for="{{gym.areas}}" wx:key="name">
+            <view class="st-area-dot"></view>
+            <view class="st-area-main">
+                <text class="st-area-name">{{item.name}}</text>
+                <text class="st-area-desc">{{item.desc}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 到店须知 -->
+    <view class="st-sec-title">到店须知</view>
+    <view class="st-card">
+        <view class="st-notice" wx:for="{{gym.notices}}" wx:key="*this">
+            <text class="st-notice-index">{{index + 1}}</text>
+            <text class="st-notice-text">{{item}}</text>
+        </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="st-links">
+        <view class="st-link" bindtap="goHome">
+            <text class="st-link-title">首页入场码</text>
+            <text class="st-link-desc">到店刷码进馆</text>
+        </view>
+        <view class="st-link" bindtap="goAgreement">
+            <text class="st-link-title">会员协议</text>
+            <text class="st-link-desc">条款与退费规则</text>
+        </view>
+    </view>
+
+    <view class="st-foot">
+        <view class="st-btn is-ghost" bindtap="openMap">导航到店</view>
+        <view class="st-btn" bindtap="callGym">拨打门店电话</view>
+    </view>
+</view>

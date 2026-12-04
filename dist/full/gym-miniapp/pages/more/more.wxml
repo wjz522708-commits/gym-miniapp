@@ -1,0 +1,75 @@
+<view class="more">
+    <!-- 意见反馈 -->
+    <view class="mo-card">
+        <view class="mo-head">
+            <text class="mo-title">意见反馈</text>
+            <text class="mo-sub">我们会看每一条</text>
+        </view>
+
+        <view class="mo-cats">
+            <view
+                class="mo-cat {{categoryKey === item.key ? 'is-on' : ''}}"
+                wx:for="{{categories}}"
+                wx:key="key"
+                data-key="{{item.key}}"
+                bindtap="switchCategory"
+            >{{item.text}}</view>
+        </view>
+
+        <textarea
+            class="mo-textarea"
+            maxlength="300"
+            placeholder="说说遇到的问题或想要的功能，越具体越好"
+            placeholder-class="mo-ph"
+            bindinput="onContentInput"
+            auto-height="{{true}}"
+        />
+
+        <view class="mo-submit {{submitting ? 'is-busy' : ''}}" bindtap="submit">
+            {{submitting ? '提交中…' : '提交反馈'}}
+        </view>
+        <text class="mo-note" wx:if="{{!signedIn}}">登录后提交，便于我们回复你</text>
+    </view>
+
+    <!-- 我的反馈 -->
+    <view class="mo-sec-title" wx:if="{{feedbacks.length}}">我的反馈</view>
+    <view class="mo-fb" wx:for="{{feedbacks}}" wx:key="id">
+        <view class="mo-fb-head">
+            <text class="mo-fb-cat">{{item.categoryText}}</text>
+            <text class="mo-fb-status is-{{item.statusKey}}">{{item.statusText}}</text>
+        </view>
+        <text class="mo-fb-content">{{item.content}}</text>
+        <text class="mo-fb-reply" wx:if="{{item.reply}}">回复：{{item.reply}}</text>
+        <text class="mo-fb-time">{{item.timeText}}</text>
+    </view>
+
+    <!-- 工具 -->
+    <view class="mo-sec-title">工具与信息</view>
+    <view class="mo-list">
+        <view class="mo-item" bindtap="goStore">
+            <text class="mo-item-text">门店信息</text>
+            <text class="mo-item-arrow">›</text>
+        </view>
+        <view class="mo-item" bindtap="goAgreement">
+            <text class="mo-item-text">会员协议</text>
+            <text class="mo-item-arrow">›</text>
+        </view>
+        <view class="mo-item" bindtap="clearCache">
+            <text class="mo-item-text">清除本地缓存</text>
+            <text class="mo-item-arrow">›</text>
+        </view>
+        <view class="mo-item" bindtap="checkUpdate">
+            <text class="mo-item-text">检查更新</text>
+            <text class="mo-item-value">v{{version}}</text>
+        </view>
+        <view class="mo-item" bindtap="callGym">
+            <text class="mo-item-text">客服电话</text>
+            <text class="mo-item-value">{{gym.phone}}</text>
+        </view>
+    </view>
+
+    <view class="mo-foot">
+        <text>{{gym.fullName}}</text>
+        <text class="mo-foot-sub">{{gym.hours}} · 版本 v{{version}}</text>
+    </view>
+</view>

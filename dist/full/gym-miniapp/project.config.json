@@ -1,0 +1,54 @@
+{
+  "description": "温哥健身 · 24 小时自助健身房小程序",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      },
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "folder",
+        "value": "assets/raw"
+      },
+      {
+        "type": "folder",
+        "value": "test"
+      },
+      {
+        "type": "suffix",
+        "value": ".sql"
+      },
+      {
+        "type": "suffix",
+        "value": ".py"
+      },
+      {
+        "type": "suffix",
+        "value": ".md"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": false,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./"
+      }
+    ]
+  },
+  "compileType": "miniprogram",
+  "appid": "wx0629364152219736",
+  "projectname": "gym-miniapp",
+  "miniprogramRoot": "./"
+}

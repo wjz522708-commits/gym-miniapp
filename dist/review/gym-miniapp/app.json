@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/exercise/exercise",
+    "pages/profile/profile",
+    "pages/member/member",
+    "pages/exercise-detail/exercise-detail",
+    "pages/training/training",
+    "pages/training-detail/training-detail",
+    "pages/coaches/coaches",
+    "pages/coach/coach",
+    "pages/body/body",
+    "pages/voucher/voucher",
+    "pages/checkout/checkout",
+    "pages/orders/orders",
+    "pages/entries/entries",
+    "pages/agreement/agreement",
+    "pages/store/store",
+    "pages/student/student",
+    "pages/more/more"
+  ],
+  "window": {
+    "navigationBarTitleText": "温哥健身",
+    "navigationBarBackgroundColor": "#1a73ff",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f7fb",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于计算你到门店的实时距离，位置只在本机计算，不会上传"
+    }
+  },
+  "requiredPrivateInfos": [],
+  "tabBar": {
+    "custom": true,
+    "color": "#7e8a97",
+    "selectedColor": "#1a73ff",
+    "backgroundColor": "#12203a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/img/tab-home-off.png",
+        "selectedIconPath": "assets/img/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/exercise/exercise",
+        "text": "动作指导",
+        "iconPath": "assets/img/tab-move-off.png",
+        "selectedIconPath": "assets/img/tab-move-on.png"
+      },
+      {
+        "pagePath": "pages/member/member",
+        "text": "会员卡",
+        "iconPath": "assets/img/tab-card-off.png",
+        "selectedIconPath": "assets/img/tab-card-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心",
+        "iconPath": "assets/img/tab-me-off.png",
+        "selectedIconPath": "assets/img/tab-me-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

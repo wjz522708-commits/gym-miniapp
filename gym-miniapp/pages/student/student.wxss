@@ -1,0 +1,199 @@
+.student {
+    min-height: 100vh;
+    padding: 24rpx 24rpx 60rpx;
+    background: #f4f7fb;
+}
+
+.sd-intro {
+    padding: 30rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #eaf2ff 0%, #dfeaff 100%);
+}
+
+.sd-intro-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 800;
+    color: #0b2a5e;
+}
+
+.sd-intro-desc {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    line-height: 1.65;
+    color: #3d5a7a;
+}
+
+.sd-card {
+    margin-top: 20rpx;
+    padding: 28rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.sd-login-text {
+    display: block;
+    font-size: 26rpx;
+    color: #4a535c;
+}
+
+/* 状态 */
+.sd-status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sd-status-title {
+    font-size: 28rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.sd-status-tag {
+    padding: 6rpx 20rpx;
+    border-radius: 999rpx;
+    font-size: 21rpx;
+    font-weight: 600;
+    background: #fff4e5;
+    color: #b76b00;
+}
+
+.sd-status-tag.is-approved {
+    background: #e6f6ec;
+    color: #1a8c4b;
+}
+
+.sd-status-tag.is-rejected {
+    background: #fdecea;
+    color: #c0392b;
+}
+
+.sd-status-desc {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 23rpx;
+    line-height: 1.6;
+    color: #6b7683;
+}
+
+.sd-info {
+    margin-top: 20rpx;
+    padding-top: 8rpx;
+    border-top: 1rpx solid #f2f4f7;
+}
+
+.sd-info-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 14rpx 0;
+}
+
+.sd-info-label {
+    flex: none;
+    width: 140rpx;
+    font-size: 24rpx;
+    color: #8b949e;
+}
+
+.sd-info-value {
+    flex: 1;
+    font-size: 25rpx;
+    color: #101a26;
+}
+
+/* 表单 */
+.sd-field {
+    padding: 8rpx 0 22rpx;
+    border-bottom: 1rpx solid #f4f6f9;
+}
+
+.sd-field + .sd-field {
+    padding-top: 22rpx;
+}
+
+.sd-label {
+    display: block;
+    font-size: 23rpx;
+    color: #8b949e;
+}
+
+.sd-input {
+    margin-top: 10rpx;
+    height: 60rpx;
+    font-size: 30rpx;
+    color: #101a26;
+}
+
+.sd-ph {
+    color: #b9c0c8;
+    font-size: 27rpx;
+}
+
+/* 按钮 */
+.sd-primary {
+    margin-top: 30rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 29rpx;
+    font-weight: 700;
+}
+
+.sd-primary.is-busy {
+    opacity: 0.72;
+}
+
+.sd-ghost {
+    flex: none;
+    margin-right: 16rpx;
+    padding: 0 34rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #eef4ff;
+    color: #1554c0;
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.sd-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 8rpx;
+}
+
+.sd-actions .sd-primary {
+    flex: 1;
+    margin-top: 0;
+}
+
+.sd-note {
+    display: block;
+    margin-top: 18rpx;
+    text-align: center;
+    font-size: 21rpx;
+    color: #a3abb4;
+}
+
+.sd-tip {
+    margin-top: 18rpx;
+    padding: 20rpx 24rpx;
+    border-radius: 16rpx;
+    background: #eef4ff;
+    font-size: 22rpx;
+    line-height: 1.6;
+    color: #1554c0;
+}
+
+.sd-foot {
+    margin-top: 32rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #1554c0;
+}

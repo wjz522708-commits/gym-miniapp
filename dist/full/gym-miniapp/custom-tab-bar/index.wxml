@@ -1,0 +1,16 @@
+<view class="tabbar">
+    <view
+        class="tab-item {{selected === index ? 'is-on' : ''}}"
+        wx:for="{{list}}"
+        wx:key="pagePath"
+        data-index="{{index}}"
+        bindtap="onTap"
+    >
+        <image
+            class="tab-icon"
+            src="/assets/img/{{item.icon}}-{{selected === index ? 'on' : 'off'}}.png"
+            mode="aspectFit"
+        />
+        <text class="tab-text">{{item.text}}</text>
+    </view>
+</view>

@@ -1,0 +1,51 @@
+<view class="page-plain training">
+    <view class="hero">
+        <text class="hero-label">训练计划</text>
+        <view class="hero-row">
+            <view class="hero-left">
+                <text class="hero-num">{{weekCount}}</text>
+                <text class="hero-unit">/ {{goal}} 次</text>
+            </view>
+            <text class="hero-desc">本周已练</text>
+        </view>
+        <view class="hero-bar">
+            <view class="hero-bar-in" style="width: {{goal ? weekCount * 100 / goal : 0}}%"></view>
+        </view>
+    </view>
+
+    <view class="filters">
+        <view
+            class="filter {{activeGoal === item ? 'is-on' : ''}}"
+            wx:for="{{goals}}"
+            wx:key="*this"
+            data-goal="{{item}}"
+            bindtap="selectGoal"
+        >{{item}}</view>
+    </view>
+
+    <view class="list">
+        <view class="item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="item-top">
+                <text class="item-name">{{item.name}}</text>
+                <text class="item-level">{{item.level}}</text>
+            </view>
+            <text class="item-sub">{{item.subtitle}}</text>
+            <view class="item-meta">
+                <text>{{item.minutes}} 分钟</text>
+                <text class="sep">·</text>
+                <text>{{item.moves.length}} 个动作</text>
+                <text class="sep">·</text>
+                <text>{{item.kcal}} kcal</text>
+            </view>
+            <view class="item-tags">
+                <text class="tag" wx:for="{{item.equipment}}" wx:for-item="eq" wx:key="*this">{{eq}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="empty" wx:if="{{!list.length}}">
+        <text class="empty-text">这个分类下还没有计划</text>
+    </view>
+
+    <text class="foot">计划内容为门店自有编排，可按实际器械调整</text>
+</view>

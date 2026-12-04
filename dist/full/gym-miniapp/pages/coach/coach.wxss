@@ -1,0 +1,224 @@
+.coach {
+    padding-bottom: 60rpx;
+}
+
+.hero {
+    display: flex;
+    align-items: flex-start;
+    margin: 24rpx;
+    padding: 28rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #5ea3ff 0%, #2b8cff 100%);
+}
+
+.hero-avatar {
+    width: 104rpx;
+    height: 104rpx;
+    margin-right: 22rpx;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.hero-initial {
+    font-size: 42rpx;
+    font-weight: 700;
+    color: #1554c0;
+}
+
+.hero-name {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 800;
+    color: #0b2a5e;
+}
+
+.hero-title {
+    display: block;
+    margin-top: 2rpx;
+    font-size: 23rpx;
+    color: rgba(11, 42, 94, 0.7);
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10rpx;
+}
+
+.tag {
+    margin: 0 10rpx 8rpx 0;
+    padding: 4rpx 14rpx;
+    border-radius: 8rpx;
+    background: rgba(255, 255, 255, 0.55);
+    color: #2c4a10;
+    font-size: 21rpx;
+}
+
+.hero-price {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: 12rpx;
+}
+
+.hero-amount {
+    font-size: 34rpx;
+    font-weight: 800;
+    color: #0b2a5e;
+}
+
+.hero-unit {
+    font-size: 20rpx;
+    color: rgba(11, 42, 94, 0.6);
+}
+
+.info-card {
+    margin: 0 24rpx;
+    padding: 6rpx 26rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22rpx 0;
+}
+
+.info-label {
+    font-size: 25rpx;
+    color: #8b949e;
+}
+
+.info-value {
+    font-size: 26rpx;
+    color: #2b333b;
+    text-align: right;
+    max-width: 70%;
+}
+
+.divider {
+    height: 1rpx;
+    background: #f4f7fb;
+}
+
+.bio-card {
+    margin: 0 24rpx;
+    padding: 26rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.bio {
+    font-size: 26rpx;
+    line-height: 1.75;
+    color: #4a535c;
+}
+
+.days {
+    white-space: nowrap;
+    padding: 0 24rpx;
+}
+
+.day {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 116rpx;
+    margin-right: 14rpx;
+    padding: 16rpx 0;
+    border-radius: 16rpx;
+    background: #ffffff;
+    vertical-align: top;
+}
+
+.day.is-on {
+    background: #12203a;
+}
+
+.day-week {
+    font-size: 21rpx;
+    color: #8b949e;
+}
+
+.day-date {
+    margin-top: 4rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #2b333b;
+}
+
+.day.is-on .day-week {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.day.is-on .day-date {
+    color: #1a73ff;
+}
+
+.slots {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20rpx 24rpx 0;
+}
+
+.slot {
+    width: 23%;
+    margin: 0 2.6% 16rpx 0;
+    padding: 18rpx 0;
+    border-radius: 16rpx;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slot:nth-child(4n) {
+    margin-right: 0;
+}
+
+.slot-time {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #2b333b;
+}
+
+.slot-state {
+    margin-top: 2rpx;
+    font-size: 20rpx;
+    color: #a8b0b9;
+}
+
+.slot.is-booked {
+    background: #12203a;
+}
+
+.slot.is-booked .slot-time {
+    color: #1a73ff;
+}
+
+.slot.is-booked .slot-state {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.slot.is-passed {
+    background: #f4f7fb;
+}
+
+.slot.is-passed .slot-time {
+    color: #c3cad2;
+}
+
+.foot {
+    display: block;
+    padding: 12rpx 24rpx 0;
+    font-size: 21rpx;
+    line-height: 1.6;
+    color: #b6bec6;
+}

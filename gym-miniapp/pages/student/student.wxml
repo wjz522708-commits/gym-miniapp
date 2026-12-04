@@ -1,0 +1,107 @@
+<view class="student">
+    <view class="sd-intro">
+        <text class="sd-intro-title">在校学生专属价</text>
+        <text class="sd-intro-desc">提交姓名、学校与学号，门店核验学籍后即可按学生价开卡。每学期确认一次，毕业后自动失效。</text>
+    </view>
+
+    <!-- 未登录 -->
+    <view class="sd-card" wx:if="{{!signedIn && !loading}}">
+        <text class="sd-login-text">登录后才能提交认证</text>
+        <view class="sd-primary" bindtap="goLogin">去登录</view>
+    </view>
+
+    <!-- 已提交 -->
+    <block wx:elif="{{hasRecord}}">
+        <view class="sd-card">
+            <view class="sd-status-head">
+                <text class="sd-status-title">认证状态</text>
+                <text class="sd-status-tag is-{{statusKey}}">{{statusText}}</text>
+            </view>
+            <text class="sd-status-desc">{{statusDesc}}</text>
+            <view class="sd-info">
+                <view class="sd-info-row">
+                    <text class="sd-info-label">姓名</text>
+                    <text class="sd-info-value">{{record.realName}}</text>
+                </view>
+                <view class="sd-info-row">
+                    <text class="sd-info-label">学校</text>
+                    <text class="sd-info-value">{{record.school}}</text>
+                </view>
+                <view class="sd-info-row">
+                    <text class="sd-info-label">学号</text>
+                    <text class="sd-info-value">{{record.studentNo}}</text>
+                </view>
+                <view class="sd-info-row" wx:if="{{record.grade}}">
+                    <text class="sd-info-label">年级</text>
+                    <text class="sd-info-value">{{record.grade}}</text>
+                </view>
+                <view class="sd-info-row" wx:if="{{submittedText}}">
+                    <text class="sd-info-label">提交时间</text>
+                    <text class="sd-info-value">{{submittedText}}</text>
+                </view>
+            </view>
+
+            <view class="sd-actions">
+                <view class="sd-ghost" bindtap="reapply" wx:if="{{statusKey !== 'approved'}}">重新填写</view>
+                <view class="sd-primary" bindtap="goMember">去看套餐</view>
+            </view>
+        </view>
+
+        <view class="sd-tip" wx:if="{{statusKey === 'pending'}}">
+            <text>审核期间不影响正常购卡，学生价在核验通过后生效</text>
+        </view>
+    </block>
+
+    <!-- 表单 -->
+    <view class="sd-card" wx:else>
+        <view class="sd-field">
+            <text class="sd-label">真实姓名</text>
+            <input
+                class="sd-input"
+                maxlength="20"
+                placeholder="与学生证一致"
+                placeholder-class="sd-ph"
+                bindinput="onRealNameInput"
+            />
+        </view>
+        <view class="sd-field">
+            <text class="sd-label">学校</text>
+            <input
+                class="sd-input"
+                maxlength="40"
+                placeholder="如：广州理工学院"
+                placeholder-class="sd-ph"
+                bindinput="onSchoolInput"
+            />
+        </view>
+        <view class="sd-field">
+            <text class="sd-label">学号</text>
+            <input
+                class="sd-input"
+                maxlength="20"
+                placeholder="学生证上的学号"
+                placeholder-class="sd-ph"
+                bindinput="onStudentNoInput"
+            />
+        </view>
+        <view class="sd-field">
+            <text class="sd-label">年级</text>
+            <input
+                class="sd-input"
+                maxlength="10"
+                placeholder="选填，如 2024 级"
+                placeholder-class="sd-ph"
+                bindinput="onGradeInput"
+            />
+        </view>
+
+        <view class="sd-primary {{submitting ? 'is-busy' : ''}}" bindtap="submit">
+            {{submitting ? '提交中…' : '提交认证'}}
+        </view>
+        <text class="sd-note">提交即表示同意门店核验学籍，信息仅用于认证</text>
+    </view>
+
+    <view class="sd-foot" bindtap="callGym">
+        <text>认证遇到问题？联系门店</text>
+    </view>
+</view>

@@ -1,0 +1,15 @@
+{
+  "name": "wenge-wxpay-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "温哥健身微信支付网关：JSAPI 下单、查单、回调验签解密",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node check-config.js",
+    "start": "node index.js",
+    "smoke": "node ../../gym-miniapp/test/pay-smoke.js"
+  }
+}

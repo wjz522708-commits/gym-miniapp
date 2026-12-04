@@ -1,0 +1,220 @@
+.more {
+    min-height: 100vh;
+    padding: 24rpx 24rpx 60rpx;
+    background: #f4f7fb;
+}
+
+.mo-card {
+    padding: 28rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.mo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.mo-title {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.mo-sub {
+    font-size: 21rpx;
+    color: #a3abb4;
+}
+
+/* 分类 */
+.mo-cats {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
+}
+
+.mo-cat {
+    margin: 0 12rpx 12rpx 0;
+    padding: 0 26rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    border-radius: 999rpx;
+    background: #f2f6fc;
+    font-size: 23rpx;
+    color: #5a636d;
+}
+
+.mo-cat.is-on {
+    background: #1a73ff;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* 输入 */
+.mo-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 180rpx;
+    margin-top: 8rpx;
+    padding: 22rpx;
+    border-radius: 18rpx;
+    background: #f7f9fc;
+    font-size: 26rpx;
+    line-height: 1.6;
+    color: #101a26;
+}
+
+.mo-ph {
+    color: #b9c0c8;
+    font-size: 25rpx;
+}
+
+.mo-submit {
+    margin-top: 24rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 29rpx;
+    font-weight: 700;
+}
+
+.mo-submit.is-busy {
+    opacity: 0.72;
+}
+
+.mo-note {
+    display: block;
+    margin-top: 16rpx;
+    text-align: center;
+    font-size: 21rpx;
+    color: #a3abb4;
+}
+
+/* 小标题 */
+.mo-sec-title {
+    display: block;
+    margin: 30rpx 0 14rpx;
+    padding-left: 6rpx;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+/* 反馈记录 */
+.mo-fb {
+    margin-bottom: 14rpx;
+    padding: 24rpx 26rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+}
+
+.mo-fb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mo-fb-cat {
+    font-size: 25rpx;
+    font-weight: 600;
+    color: #101a26;
+}
+
+.mo-fb-status {
+    padding: 4rpx 16rpx;
+    border-radius: 999rpx;
+    background: #fff4e5;
+    color: #b76b00;
+    font-size: 20rpx;
+}
+
+.mo-fb-status.is-replied {
+    background: #e6f6ec;
+    color: #1a8c4b;
+}
+
+.mo-fb-status.is-closed {
+    background: #eef0f3;
+    color: #8b949e;
+}
+
+.mo-fb-content {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    line-height: 1.65;
+    color: #4a535c;
+}
+
+.mo-fb-reply {
+    display: block;
+    margin-top: 12rpx;
+    padding: 14rpx 18rpx;
+    border-radius: 12rpx;
+    background: #eef4ff;
+    font-size: 23rpx;
+    line-height: 1.6;
+    color: #1554c0;
+}
+
+.mo-fb-time {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 20rpx;
+    color: #a3abb4;
+}
+
+/* 列表 */
+.mo-list {
+    padding: 0 26rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.mo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28rpx 0;
+    border-bottom: 1rpx solid #f4f6f9;
+}
+
+.mo-item:last-child {
+    border-bottom: none;
+}
+
+.mo-item-text {
+    font-size: 27rpx;
+    color: #101a26;
+}
+
+.mo-item-value {
+    font-size: 23rpx;
+    color: #8b949e;
+}
+
+.mo-item-arrow {
+    font-size: 28rpx;
+    color: #c2c9d1;
+}
+
+/* 底部 */
+.mo-foot {
+    margin-top: 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mo-foot text {
+    font-size: 22rpx;
+    color: #a3abb4;
+}
+
+.mo-foot-sub {
+    margin-top: 6rpx;
+}

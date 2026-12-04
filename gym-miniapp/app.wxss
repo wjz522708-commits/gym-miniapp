@@ -1,0 +1,285 @@
+page {
+    background: #f4f7fb;
+    color: #101a26;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 28rpx;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+input,
+image {
+    box-sizing: border-box;
+}
+
+button {
+    padding: 0;
+    margin: 0;
+    font-size: 28rpx;
+    line-height: normal;
+    background: transparent;
+    color: inherit;
+    border-radius: 0;
+}
+
+button::after {
+    border: none;
+}
+
+/* 页面容器：底部留出悬浮标签栏的高度 */
+.page {
+    min-height: 100vh;
+    padding-bottom: 200rpx;
+}
+
+.page-plain {
+    min-height: 100vh;
+    padding-bottom: 60rpx;
+}
+
+/* 文字 */
+.h1 {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.h2 {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.sub {
+    color: #5a636d;
+}
+
+.muted {
+    color: #9aa3ad;
+}
+
+.small {
+    font-size: 24rpx;
+}
+
+.tiny {
+    font-size: 22rpx;
+}
+
+.strong {
+    font-weight: 700;
+}
+
+.primary {
+    color: #1554c0;
+}
+
+.price {
+    color: #f5321e;
+}
+
+/* 区块标题 */
+.sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40rpx 32rpx 20rpx;
+}
+
+.sec-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    letter-spacing: -0.5rpx;
+}
+
+.sec-more {
+    font-size: 24rpx;
+    color: #8b949e;
+}
+
+/* 卡片 */
+.card {
+    background: #ffffff;
+    border-radius: 24rpx;
+    margin: 0 24rpx;
+    overflow: hidden;
+}
+
+.card-pad {
+    padding: 28rpx;
+}
+
+/* 胶囊标签 */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44rpx;
+    padding: 0 18rpx;
+    border-radius: 999rpx;
+    font-size: 22rpx;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pill-primary {
+    background: #1a73ff;
+    color: #12203a;
+}
+
+.pill-soft {
+    background: #e8f1ff;
+    color: #1554c0;
+}
+
+.pill-dark {
+    background: #12203a;
+    color: #ffffff;
+}
+
+.pill-line {
+    background: #ffffff;
+    color: #5a636d;
+    border: 1rpx solid #e6e9ed;
+}
+
+/* 按钮 */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 92rpx;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #12203a;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+/* 提交中：只降透明度，不靠 button 的 loading/disabled 属性 */
+.btn-primary.is-busy {
+    opacity: 0.72;
+}
+
+.btn-dark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 92rpx;
+    border-radius: 999rpx;
+    background: #12203a;
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.btn-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 88rpx;
+    border-radius: 999rpx;
+    border: 1rpx solid #dfe3e8;
+    color: #4a535c;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.btn-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56rpx;
+    padding: 0 22rpx;
+    border-radius: 999rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.btn-mini-primary {
+    background: #1a73ff;
+    color: #12203a;
+}
+
+.btn-mini-line {
+    border: 1rpx solid #dfe3e8;
+    color: #5a636d;
+}
+
+.btn-mini-disabled {
+    background: #eef0f3;
+    color: #a8b0b9;
+}
+
+/* 分割线 */
+.divider {
+    height: 1rpx;
+    background: #eef0f3;
+}
+
+/* 状态 */
+.state-block {
+    padding: 120rpx 40rpx;
+    text-align: center;
+}
+
+.state-title {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.state-desc {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    color: #9aa3ad;
+}
+
+.spinner {
+    width: 40rpx;
+    height: 40rpx;
+    margin: 0 auto;
+    border: 4rpx solid #e6e9ed;
+    border-top-color: #1a73ff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 布局工具 */
+.row {
+    display: flex;
+    align-items: center;
+}
+
+.row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.grow {
+    flex: 1;
+    min-width: 0;
+}
+
+.ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* 自定义导航占位 */
+.nav-space {
+    height: 88rpx;
+}

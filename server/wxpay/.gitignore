@@ -1,0 +1,9 @@
+# 真实凭证，绝不提交
+.env
+cert/
+data/
+
+# 依赖与临时文件
+node_modules/
+*.log
+*.tmp

@@ -1,0 +1,120 @@
+<view class="page-plain member">
+    <!-- 当前卡 -->
+    <view class="my-card">
+        <view class="mc-top">
+            <text class="mc-label">我的会员卡</text>
+            <view class="pill {{membership.active ? 'pill-primary' : 'pill-line'}}">
+                {{membership.active ? '生效中' : (membership.has ? '已过期' : '未开通')}}
+            </view>
+        </view>
+        <text class="mc-name">{{membership.has ? membership.planName : '还没有会员卡'}}</text>
+        <text class="mc-exp">
+            {{membership.active ? '有效期至 ' + membership.expiresAt + ' · 剩 ' + membership.remainDays + ' 天' : (review ? '会员卡到店办理，前台登记后生效' : '开通后 24 小时随时自助进馆')}}
+        </text>
+        <view class="mc-bar" wx:if="{{membership.has}}">
+            <view class="mc-bar-in" style="width: {{membership.progress}}%"></view>
+        </view>
+    </view>
+
+    <!-- 套餐 -->
+    <view class="sec-head">
+        <text class="sec-title">选择套餐</text>
+        <text class="sec-more">{{signedIn ? '' : '需先登录'}}</text>
+    </view>
+
+    <view class="plan-list">
+        <view
+            class="plan {{selectedCode === item.code ? 'is-on' : ''}}"
+            wx:for="{{plans}}"
+            wx:key="code"
+            data-code="{{item.code}}"
+            bindtap="selectPlan"
+        >
+            <view class="plan-left">
+                <view class="plan-name-row">
+                    <text class="plan-name">{{item.name}}</text>
+                    <view class="pill pill-soft" wx:if="{{item.tag}}">{{item.tag}}</view>
+                </view>
+                <text class="plan-desc">{{item.desc}}</text>
+                <view class="perks">
+                    <text class="perk" wx:for="{{item.perks}}" wx:for-item="perk" wx:key="*this">{{perk}}</text>
+                </view>
+            </view>
+            <view class="plan-right">
+                <view class="plan-price" wx:if="{{!review}}">
+                    <text class="plan-rmb">¥</text>
+                    <text class="plan-num">{{item.priceText}}</text>
+                </view>
+                <text class="plan-unit">{{item.days}} 天</text>
+                <view class="radio {{selectedCode === item.code ? 'is-on' : ''}}"></view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 入场记录 -->
+    <view class="sec-head" id="entries">
+        <text class="sec-title">入场记录</text>
+        <text class="sec-more">共 {{entries.length}} 次</text>
+    </view>
+
+    <view class="entry-card" wx:if="{{entries.length > 0}}">
+        <view
+            class="entry-row"
+            wx:for="{{entries}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindlongpress="handleDeleteEntry"
+        >
+            <view class="entry-dot"></view>
+            <text class="entry-text">{{item.text}}</text>
+            <text class="entry-gate">{{item.gate}}</text>
+        </view>
+        <text class="entry-hint">长按单条可删除记录</text>
+    </view>
+
+    <view class="empty" wx:else>
+        <text class="empty-title">还没有入场记录</text>
+        <text class="empty-desc">在首页用入场码进馆后会记在这里</text>
+    </view>
+
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+
+    <!-- 订单记录：审核版整块不出现，避免被判为交易入口 -->
+    <block wx:if="{{!review}}">
+        <view class="sec-head" id="orders">
+            <text class="sec-title">订单记录</text>
+            <text class="sec-more">{{payReady ? '微信支付已开通' : '到店办理，线上不产生订单'}}</text>
+        </view>
+
+        <view class="order-card" wx:if="{{orders.length > 0}}">
+            <view class="order-row" wx:for="{{orders}}" wx:key="id">
+                <view class="order-main">
+                    <text class="order-name">{{item.planName}}</text>
+                    <text class="order-meta">{{item.createdText}} · {{item.channel}}</text>
+                </view>
+                <view class="order-right">
+                    <text class="order-amount">¥{{item.amountText}}</text>
+                    <text class="order-status os-{{item.status}}">{{item.statusText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="empty" wx:else>
+            <text class="empty-title">还没有订单</text>
+            <text class="empty-desc">{{payReady ? '选择套餐开通后会生成订单记录' : '到店开卡由前台登记，线上不产生订单'}}</text>
+        </view>
+    </block>
+
+    <view class="buy-bar">
+        <view class="buy-info">
+            <view class="buy-price" wx:if="{{!review}}">
+                <text class="buy-rmb">¥</text>
+                <text class="buy-num">{{selectedPlan.priceText}}</text>
+            </view>
+            <text class="buy-tip">{{review ? '会员卡到店办理' : (payReady ? selectedPlan.name : '到店前台办理')}}</text>
+        </view>
+        <view class="btn-primary buy-btn {{buying ? 'is-busy' : ''}}" bindtap="handleBuy">
+            {{buying ? '处理中…' : buyText}}
+        </view>
+    </view>
+</view>

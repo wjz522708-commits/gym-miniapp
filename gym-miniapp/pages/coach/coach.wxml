@@ -1,0 +1,83 @@
+<view class="page-plain coach" wx:if="{{coach}}">
+    <view class="hero">
+        <view class="hero-avatar">
+            <text class="hero-initial">{{coach.initial}}</text>
+        </view>
+        <view class="grow">
+            <text class="hero-name">{{coach.name}}</text>
+            <text class="hero-title">{{coach.title}}</text>
+            <view class="hero-tags">
+                <text class="tag" wx:for="{{coach.tags}}" wx:key="*this">{{item}}</text>
+            </view>
+        </view>
+        <view class="hero-price">
+            <text class="hero-amount">¥{{coach.price}}</text>
+            <text class="hero-unit">每节</text>
+        </view>
+    </view>
+
+    <view class="info-card">
+        <view class="info-row">
+            <text class="info-label">教龄</text>
+            <text class="info-value">{{coach.years}} 年</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+            <text class="info-label">资质</text>
+            <text class="info-value">{{coach.cert}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+            <text class="info-label">适合</text>
+            <text class="info-value">{{coach.focus}}</text>
+        </view>
+    </view>
+
+    <view class="sec-head">
+        <text class="sec-title">教练介绍</text>
+    </view>
+    <view class="bio-card">
+        <text class="bio">{{coach.bio}}</text>
+    </view>
+
+    <view class="sec-head">
+        <text class="sec-title">可约时段</text>
+        <text class="sec-more">每节 60 分钟</text>
+    </view>
+
+    <scroll-view class="days" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <view
+            class="day {{activeDate === item.date ? 'is-on' : ''}}"
+            wx:for="{{days}}"
+            wx:key="date"
+            data-date="{{item.date}}"
+            bindtap="selectDay"
+        >
+            <text class="day-week">{{item.isToday ? '今天' : item.weekLabel}}</text>
+            <text class="day-date">{{item.monthDay}}</text>
+        </view>
+    </scroll-view>
+
+    <view class="slots">
+        <view
+            class="slot {{item.booked ? 'is-booked' : ''}} {{item.passed ? 'is-passed' : ''}}"
+            wx:for="{{slots}}"
+            wx:key="time"
+            data-time="{{item.time}}"
+            data-booked="{{item.booked}}"
+            data-bookingid="{{item.bookingId}}"
+            data-passed="{{item.passed}}"
+            bindtap="handleSlot"
+        >
+            <text class="slot-time">{{item.time}}</text>
+            <text class="slot-state">{{item.passed ? '已过' : (item.booked ? '已约' : '可约')}}</text>
+        </view>
+    </view>
+
+    <view class="state-block" wx:if="{{error}}">
+        <text class="state-title">预约信息没加载出来</text>
+        <text class="state-desc">{{error}}</text>
+    </view>
+
+    <text class="foot">预约后按时间到馆，教练会带教具；临时有事请提前取消，把时段让给其他人</text>
+</view>

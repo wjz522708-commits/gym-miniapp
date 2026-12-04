@@ -1,0 +1,641 @@
+/* 门店实景 */
+.hero {
+    position: relative;
+    height: 460rpx;
+    background: #dfe3e8;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 200rpx;
+    background: linear-gradient(180deg, rgba(8, 16, 28, 0.55), rgba(8, 16, 28, 0));
+}
+
+.hero-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+}
+
+.hero-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 88rpx;
+    padding: 0 24rpx 0 32rpx;
+}
+
+.hero-loc {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 88rpx;
+    padding: 0;
+}
+
+/* 右上角个人中心入口 */
+.hero-me {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 58rpx;
+    padding: 0 16rpx 0 6rpx;
+    margin-left: 16rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-avatar {
+    width: 44rpx;
+    height: 44rpx;
+    margin-right: 10rpx;
+    border-radius: 50%;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 44rpx;
+    text-align: center;
+    flex: none;
+}
+
+.hero-me-name {
+    max-width: 150rpx;
+    font-size: 22rpx;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hero-me-arrow {
+    margin-left: 4rpx;
+    font-size: 24rpx;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.pin {
+    width: 18rpx;
+    height: 18rpx;
+    margin-right: 12rpx;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: #1a73ff;
+    flex: none;
+}
+
+.hero-loc-text {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 门店信息卡 */
+.store-card {
+    position: relative;
+    z-index: 2;
+    margin: -44rpx 24rpx 0;
+    padding: 28rpx 28rpx 8rpx;
+    background: #ffffff;
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 28rpx rgba(10, 22, 38, 0.06);
+}
+
+.store-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.store-name {
+    font-size: 32rpx;
+    font-weight: 700;
+    letter-spacing: -0.5rpx;
+}
+
+.store-addr {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 18rpx;
+}
+
+.addr-dot {
+    width: 12rpx;
+    height: 12rpx;
+    margin: 12rpx 14rpx 0 4rpx;
+    border-radius: 50%;
+    background: #1a73ff;
+    flex: none;
+}
+
+.addr-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 25rpx;
+    line-height: 1.55;
+    color: #5a636d;
+}
+
+.addr-distance {
+    flex: none;
+    margin-left: 16rpx;
+    margin-top: 4rpx;
+}
+
+/* 定位状态：失败/未授权时弱化，点一下可重试 */
+.addr-distance.is-loading,
+.addr-distance.is-fail,
+.addr-distance.is-denied {
+    background: #eef1f5;
+    color: #8b949e;
+}
+
+.quick-row {
+    display: flex;
+    margin-top: 26rpx;
+    padding-top: 24rpx;
+    border-top: 1rpx solid #f0f2f5;
+}
+
+.quick {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 18rpx;
+}
+
+.quick-icon {
+    width: 76rpx;
+    height: 76rpx;
+}
+
+.quick-text {
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    color: #2b333b;
+}
+
+/* 入场码 */
+.entry {
+    display: flex;
+    align-items: center;
+    margin: 24rpx;
+    padding: 28rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #5ea3ff 0%, #2b8cff 100%);
+}
+
+.entry-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.entry-label {
+    font-size: 23rpx;
+    color: rgba(11, 42, 94, 0.66);
+}
+
+.entry-code {
+    display: flex;
+    align-items: baseline;
+    margin: 6rpx 0 2rpx;
+}
+
+.entry-code-part {
+    font-size: 58rpx;
+    font-weight: 800;
+    letter-spacing: 6rpx;
+    color: #0b2a5e;
+    font-family: "SF Mono", Menlo, monospace;
+}
+
+.entry-code-part + .entry-code-part {
+    margin-left: 14rpx;
+}
+
+.entry-hint {
+    font-size: 22rpx;
+    color: rgba(11, 42, 94, 0.6);
+}
+
+.entry-side {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.entry-btn {
+    padding: 0 26rpx;
+    height: 62rpx;
+    line-height: 62rpx;
+    border-radius: 999rpx;
+    background: #12203a;
+    color: #ffffff;
+    font-size: 25rpx;
+    font-weight: 600;
+}
+
+.entry-state {
+    margin-top: 12rpx;
+    font-size: 21rpx;
+    color: rgba(11, 42, 94, 0.66);
+}
+
+/* 会员卡横滑 */
+.plan-scroll {
+    white-space: nowrap;
+    padding: 0 24rpx;
+}
+
+.plan-card {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 232rpx;
+    height: 250rpx;
+    margin-right: 16rpx;
+    padding: 24rpx 22rpx;
+    border-radius: 18rpx;
+    background: #4c8dff;
+    vertical-align: top;
+}
+
+.plan-title {
+    font-size: 25rpx;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #0b2a5e;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    color: #f5321e;
+}
+
+.plan-rmb {
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.plan-num {
+    font-size: 52rpx;
+    font-weight: 800;
+    letter-spacing: -1rpx;
+}
+
+.plan-buy {
+    height: 56rpx;
+    line-height: 56rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #12203a;
+}
+
+/* 门店动态 */
+.notice-card {
+    margin: 0 24rpx;
+    padding: 8rpx 28rpx 0;
+    background: #ffffff;
+    border-radius: 24rpx;
+}
+
+.notice-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #f4f7fb;
+}
+
+.notice-dot {
+    width: 10rpx;
+    height: 10rpx;
+    margin: 14rpx 14rpx 0 0;
+    border-radius: 50%;
+    background: #c8cfd6;
+    flex: none;
+}
+
+.notice-text {
+    flex: 1;
+    font-size: 25rpx;
+    line-height: 1.6;
+    color: #5a636d;
+}
+
+.notice-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 0;
+    font-size: 26rpx;
+    color: #1554c0;
+    font-weight: 600;
+}
+
+.notice-arrow {
+    font-size: 32rpx;
+    color: #c3cad2;
+}
+
+/* ---------- 首次进店引导 ---------- */
+
+.welcome-mask {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40rpx;
+    background: rgba(8, 16, 28, 0.55);
+}
+
+.welcome {
+    width: 100%;
+    max-width: 660rpx;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 32rpx;
+    background: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 24rpx 64rpx rgba(8, 16, 28, 0.28);
+}
+
+.welcome-cover {
+    position: relative;
+    flex: none;
+    height: 236rpx;
+}
+
+.welcome-img {
+    width: 100%;
+    height: 100%;
+}
+
+.welcome-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(8, 16, 28, 0.12), rgba(8, 16, 28, 0.72));
+}
+
+.welcome-cover-text {
+    position: absolute;
+    left: 32rpx;
+    right: 32rpx;
+    bottom: 26rpx;
+}
+
+.welcome-kicker {
+    display: inline-block;
+    padding: 0 14rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 20rpx;
+    color: #ffffff;
+    letter-spacing: 1rpx;
+}
+
+.welcome-title {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.35);
+}
+
+.welcome-body {
+    flex: 1;
+    min-height: 0;
+    padding: 6rpx 30rpx 0;
+    overflow-y: auto;
+}
+
+.welcome-sec {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 24rpx 0 14rpx;
+}
+
+.welcome-sec-title {
+    font-size: 27rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.welcome-sec-more {
+    font-size: 22rpx;
+    color: #1a73ff;
+}
+
+/* 推荐卡 */
+.welcome-plan {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 24rpx;
+    border-radius: 20rpx;
+    background: linear-gradient(135deg, #eef5ff 0%, #e2eeff 100%);
+    border: 1rpx solid #d8e6ff;
+}
+
+.welcome-plan-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.welcome-plan-tag {
+    display: inline-block;
+    padding: 0 12rpx;
+    height: 34rpx;
+    line-height: 34rpx;
+    border-radius: 8rpx;
+    background: #1a73ff;
+    font-size: 19rpx;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.welcome-plan-name {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #12203a;
+}
+
+.welcome-plan-desc {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: #6b7683;
+}
+
+.welcome-plan-side {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: 16rpx;
+}
+
+.welcome-price {
+    display: flex;
+    align-items: baseline;
+    color: #e2452f;
+}
+
+.welcome-rmb {
+    font-size: 24rpx;
+    font-weight: 700;
+}
+
+.welcome-num {
+    font-size: 52rpx;
+    font-weight: 800;
+    letter-spacing: -1rpx;
+}
+
+.welcome-origin {
+    font-size: 19rpx;
+    color: #98a2ad;
+    text-decoration: line-through;
+}
+
+.welcome-plan-btn {
+    margin-top: 10rpx;
+    padding: 0 22rpx;
+    height: 52rpx;
+    line-height: 52rpx;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    font-size: 22rpx;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* 推荐助教 */
+.welcome-coach-scroll {
+    white-space: nowrap;
+    padding-bottom: 6rpx;
+}
+
+.welcome-coach {
+    display: inline-flex;
+    flex-direction: column;
+    width: 226rpx;
+    margin-right: 16rpx;
+    padding: 20rpx;
+    border-radius: 20rpx;
+    background: #f6f9fd;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+.welcome-coach-avatar {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 72rpx;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #12203a;
+}
+
+.welcome-coach-name {
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.welcome-coach-title {
+    margin-top: 4rpx;
+    font-size: 20rpx;
+    color: #8b949e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.welcome-coach-reason {
+    margin-top: 12rpx;
+    font-size: 20rpx;
+    line-height: 1.45;
+    color: #5a636d;
+    white-space: normal;
+}
+
+.welcome-coach-btn {
+    margin-top: 14rpx;
+    height: 48rpx;
+    line-height: 48rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #ffffff;
+    border: 1rpx solid #d8e6ff;
+    font-size: 21rpx;
+    font-weight: 600;
+    color: #1554c0;
+}
+
+/* 底部操作 */
+.welcome-foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22rpx 30rpx calc(24rpx + env(safe-area-inset-bottom));
+    border-top: 1rpx solid #f0f4fa;
+}
+
+.welcome-later {
+    font-size: 24rpx;
+    color: #8b949e;
+}
+
+.welcome-go {
+    flex: 1;
+    margin-left: 28rpx;
+    height: 84rpx;
+    line-height: 84rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 700;
+    box-shadow: 0 10rpx 24rpx rgba(26, 115, 255, 0.28);
+}

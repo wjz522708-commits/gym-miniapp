@@ -1,0 +1,24 @@
+<view class="agreement">
+    <view class="ag-head">
+        <text class="ag-title">{{gym.name}}会员服务协议</text>
+        <text class="ag-sub">版本 {{version}} · 更新于 {{updatedText}}</text>
+    </view>
+
+    <view class="ag-card">
+        <view class="ag-sec" wx:for="{{sections}}" wx:key="title">
+            <text class="ag-sec-title">{{item.title}}</text>
+            <view class="ag-item" wx:for="{{item.items}}" wx:key="*this" wx:for-item="line">
+                <view class="ag-dot"></view>
+                <text class="ag-text">{{line}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="ag-foot">
+        <view class="ag-agree {{agreed ? 'is-on' : ''}}" bindtap="markRead">
+            <view class="ag-check">{{agreed ? '✓' : ''}}</view>
+            <text>{{agreed ? '已阅读并同意本协议' : '我已阅读并同意本协议'}}</text>
+        </view>
+        <view class="ag-call" bindtap="callGym">对条款有疑问？联系门店</view>
+    </view>
+</view>

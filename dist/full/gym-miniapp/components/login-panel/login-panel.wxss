@@ -1,0 +1,201 @@
+.login {
+    padding: 4rpx 0 0;
+}
+
+.login-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.login-desc {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    color: #8b949e;
+}
+
+/* ---------- 微信登录 ---------- */
+
+.login-wechat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24rpx;
+    height: 92rpx;
+    border-radius: 999rpx;
+    background: #ffffff;
+    border: 2rpx solid #d7e3f5;
+    box-shadow: 0 6rpx 18rpx rgba(26, 115, 255, 0.08);
+}
+
+.login-wechat.is-busy {
+    opacity: 0.6;
+}
+
+.login-wechat-icon {
+    width: 44rpx;
+    height: 44rpx;
+    margin-right: 14rpx;
+}
+
+.login-wechat-text {
+    font-size: 29rpx;
+    font-weight: 600;
+    color: #12203a;
+}
+
+.login-or {
+    display: flex;
+    align-items: center;
+    margin: 26rpx 0 4rpx;
+}
+
+.login-or-line {
+    flex: 1;
+    height: 1rpx;
+    background: #e6edf7;
+}
+
+.login-or-text {
+    flex: none;
+    margin: 0 18rpx;
+    font-size: 22rpx;
+    color: #a8b0b9;
+}
+
+/* ---------- 手机号 ---------- */
+
+.login-phone {
+    display: flex;
+    align-items: center;
+    height: 88rpx;
+    margin-top: 18rpx;
+    padding: 0 26rpx;
+    border-radius: 16rpx;
+    background: #f4f7fb;
+}
+
+.login-prefix {
+    flex: none;
+    margin-right: 16rpx;
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #1554c0;
+}
+
+.login-input {
+    height: 88rpx;
+    margin-top: 20rpx;
+    padding: 0 26rpx;
+    border-radius: 16rpx;
+    background: #f4f7fb;
+    font-size: 27rpx;
+    color: #101a26;
+}
+
+.login-input-inline {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.login-placeholder {
+    color: #a8b0b9;
+}
+
+.login-row {
+    display: flex;
+    align-items: center;
+    margin-top: 20rpx;
+}
+
+.login-code {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.login-send {
+    flex: none;
+    margin-left: 16rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    padding: 0 24rpx;
+    border-radius: 16rpx;
+    background: #e8f1ff;
+    color: #1554c0;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.login-send-disabled {
+    background: #f4f7fb;
+    color: #a8b0b9;
+}
+
+/* ---------- 提交按钮 ---------- */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 28rpx;
+    height: 92rpx;
+    line-height: normal;
+    border-radius: 999rpx;
+    background: #1a73ff;
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 10rpx 24rpx rgba(26, 115, 255, 0.28);
+}
+
+.login-button.is-busy {
+    opacity: 0.75;
+}
+
+.login-spinner {
+    width: 30rpx;
+    height: 30rpx;
+    margin-right: 14rpx;
+    border: 4rpx solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: login-spin 0.8s linear infinite;
+}
+
+@keyframes login-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.login-tip {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 24rpx;
+    color: #1554c0;
+}
+
+.login-error {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    color: #e2452f;
+}
+
+/* 审核体验提示：只在该模式下出现 */
+.login-demo {
+    margin-top: 16rpx;
+    padding: 14rpx 18rpx;
+    border-radius: 14rpx;
+    background: #eef4ff;
+    font-size: 21rpx;
+    line-height: 1.55;
+    color: #1554c0;
+}

@@ -1,0 +1,70 @@
+<view class="page-plain plan" wx:if="{{plan}}">
+    <view class="hero">
+        <text class="hero-name">{{plan.name}}</text>
+        <text class="hero-sub">{{plan.subtitle}}</text>
+        <view class="hero-meta">
+            <text>{{plan.minutes}} 分钟</text>
+            <text class="sep">·</text>
+            <text>{{plan.moves.length}} 个动作</text>
+            <text class="sep">·</text>
+            <text>{{plan.kcal}} kcal</text>
+            <text class="sep">·</text>
+            <text>{{plan.level}}</text>
+        </view>
+    </view>
+
+    <view class="desc-card">
+        <text class="desc-text">{{plan.desc}}</text>
+        <view class="equip-row">
+            <text class="tag" wx:for="{{plan.equipment}}" wx:key="*this">{{item}}</text>
+        </view>
+    </view>
+
+    <!-- 计时 -->
+    <view class="timer {{started ? 'is-running' : ''}}">
+        <view class="timer-head">
+            <text class="timer-label">{{started ? '训练中' : '还没开始'}}</text>
+            <text class="timer-progress">{{doneCount}} / {{moves.length}} 个动作</text>
+        </view>
+        <text class="timer-clock">{{elapsedText}}</text>
+        <view class="timer-bar">
+            <view class="timer-bar-fill" style="width: {{moves.length ? doneCount / moves.length * 100 : 0}}%"></view>
+        </view>
+        <button class="timer-btn" wx:if="{{!started}}" bindtap="handleStart">开始训练</button>
+        <button class="timer-btn" wx:else bindtap="handleFinish">
+            {{finishing ? '记录中…' : '结束并记录'}}
+        </button>
+        <text class="timer-hint" wx:if="{{started}}">做完一个动作点一下对应行，进度会自动累计</text>
+    </view>
+
+    <view class="sec-head">
+        <text class="sec-title">动作清单</text>
+        <text class="sec-more">共 {{moves.length}} 个</text>
+    </view>
+
+    <view class="moves">
+        <view
+            class="move {{item.done ? 'is-done' : ''}}"
+            wx:for="{{moves}}"
+            wx:key="index"
+            data-index="{{index}}"
+            bindtap="toggleMove"
+        >
+            <view class="move-no">{{item.index}}</view>
+            <view class="grow">
+                <text class="move-name">{{item.name}}</text>
+                <view class="move-meta">
+                    <text>{{item.sets}} 组 × {{item.reps}}</text>
+                    <text class="sep">·</text>
+                    <text>休息 {{item.rest}}</text>
+                </view>
+                <text class="move-tip">{{item.tip}}</text>
+            </view>
+            <view class="move-check {{item.done ? 'is-on' : ''}}">
+                <text wx:if="{{item.done}}">✓</text>
+            </view>
+        </view>
+    </view>
+
+    <text class="foot">动作要点为通用建议，身体不适请立刻停止并找教练</text>
+</view>

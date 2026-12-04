@@ -1,0 +1,62 @@
+<view class="entries">
+    <!-- 统计 -->
+    <view class="en-stats">
+        <view class="en-stat">
+            <text class="en-stat-num">{{monthCount}}</text>
+            <text class="en-stat-label">本月入场</text>
+        </view>
+        <view class="en-divider"></view>
+        <view class="en-stat">
+            <text class="en-stat-num">{{total}}</text>
+            <text class="en-stat-label">累计入场</text>
+        </view>
+        <view class="en-divider"></view>
+        <view class="en-stat">
+            <text class="en-stat-num">{{streak}}</text>
+            <text class="en-stat-label">连续天数</text>
+        </view>
+    </view>
+
+    <!-- 未登录 -->
+    <view class="en-empty" wx:if="{{!signedIn && !loading}}">
+        <text class="en-empty-title">登录后查看入场记录</text>
+        <text class="en-empty-desc">每次刷码进馆都会记一笔，按账号保存</text>
+        <view class="en-empty-btn" bindtap="goLogin">去登录</view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="en-empty" wx:elif="{{!groups.length && !loading}}">
+        <text class="en-empty-title">还没有入场记录</text>
+        <text class="en-empty-desc">到店后用首页的入场码刷闸机，这里会自动记录</text>
+        <view class="en-empty-actions">
+            <view class="en-empty-btn" bindtap="goHome">去首页刷码</view>
+            <view class="en-empty-btn is-ghost" bindtap="goMember">先开通会员</view>
+        </view>
+    </view>
+
+    <!-- 按月分组 -->
+    <view class="en-group" wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+        <view class="en-group-head">
+            <text class="en-group-label">{{group.label}}</text>
+            <text class="en-group-count">{{group.count}} 次</text>
+        </view>
+        <view class="en-row" wx:for="{{group.items}}" wx:key="id">
+            <view class="en-date">
+                <text class="en-date-day">{{item.dayText}}</text>
+                <text class="en-date-week">{{item.weekText}}</text>
+            </view>
+            <view class="en-line"></view>
+            <view class="en-main">
+                <view class="en-main-top">
+                    <text class="en-gate">{{item.gateName}}</text>
+                    <text class="en-rel">{{item.relText}}</text>
+                </view>
+                <text class="en-time">{{item.timeText}} 入场</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="en-foot" wx:if="{{groups.length}}">
+        <text>入场记录仅保留最近 200 条，如需完整记录请联系门店</text>
+    </view>
+</view>

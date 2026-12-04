@@ -1,0 +1,72 @@
+<view class="orders">
+    <!-- 汇总 -->
+    <view class="od-summary">
+        <view class="od-sum-main">
+            <text class="od-sum-label">累计消费</text>
+            <view class="od-sum-amount">
+                <text class="od-sum-rmb">¥</text>
+                <text class="od-sum-num">{{totalText}}</text>
+            </view>
+        </view>
+        <view class="od-sum-side">
+            <text class="od-sum-count">{{paidCount}}</text>
+            <text class="od-sum-count-label">笔已支付</text>
+        </view>
+    </view>
+
+    <!-- 筛选 -->
+    <view class="od-filters">
+        <view
+            class="od-filter {{filterKey === item.key ? 'is-on' : ''}}"
+            wx:for="{{filters}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="switchFilter"
+        >{{item.text}}</view>
+    </view>
+
+    <!-- 未登录 -->
+    <view class="od-empty" wx:if="{{!signedIn && !loading}}">
+        <text class="od-empty-title">登录后查看订单</text>
+        <text class="od-empty-desc">购卡、续费的记录都按账号保存</text>
+        <view class="od-empty-btn" bindtap="goLogin">去登录</view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="od-empty" wx:elif="{{!orders.length && !loading}}">
+        <text class="od-empty-title">{{payReady ? (filterKey === 'all' ? '还没有订单' : '没有这类订单') : '没有线上订单'}}</text>
+        <text class="od-empty-desc">{{payReady ? (filterKey === 'all' ? '开一张卡，24 小时随时进馆' : '换个筛选条件看看') : '会员卡到店办理，线上不产生订单'}}</text>
+        <view class="od-empty-btn" wx:if="{{payReady && filterKey === 'all'}}" bindtap="goBuy">去购卡</view>
+        <view class="od-empty-btn" wx:if="{{!payReady}}" bindtap="goStore">看门店信息</view>
+    </view>
+
+    <!-- 列表 -->
+    <view
+        class="od-card"
+        wx:for="{{orders}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="showDetail"
+    >
+        <view class="od-head">
+            <text class="od-plan">{{item.planName}}</text>
+            <text class="od-status is-{{item.status}}">{{item.statusText}}</text>
+        </view>
+        <view class="od-meta">
+            <text class="od-meta-item" wx:if="{{item.daysText}}">{{item.daysText}}</text>
+            <text class="od-meta-item" wx:if="{{item.rangeText}}">{{item.rangeText}}</text>
+        </view>
+        <view class="od-foot">
+            <view class="od-no" data-no="{{item.tradeNo}}" catchtap="copyNo">
+                <text class="od-no-text">{{item.tradeNo}}</text>
+                <text class="od-no-copy">复制</text>
+            </view>
+            <text class="od-amount">¥{{item.amountText}}</text>
+        </view>
+        <text class="od-time">{{item.createdText}} · {{item.channel}}</text>
+    </view>
+
+    <view class="od-foot-note" wx:if="{{orders.length}}">
+        <text>点订单可查看详情与复制订单号</text>
+    </view>
+</view>

@@ -1,0 +1,147 @@
+.detail {
+    padding-bottom: 200rpx;
+}
+
+.figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 560rpx;
+    background: #ffffff;
+}
+
+.figure-img {
+    width: 520rpx;
+    height: 520rpx;
+}
+
+.head {
+    padding: 32rpx 32rpx 0;
+}
+
+.name {
+    font-size: 40rpx;
+    font-weight: 700;
+    letter-spacing: -0.5rpx;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 16rpx;
+}
+
+.tags .pill {
+    margin: 0 12rpx 12rpx 0;
+}
+
+.param-card {
+    display: flex;
+    align-items: center;
+    margin: 28rpx 32rpx 0;
+    padding: 26rpx 0;
+    background: #ffffff;
+    border-radius: 20rpx;
+}
+
+.param {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.param-value {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #101a26;
+}
+
+.param-label {
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    color: #9aa3ad;
+}
+
+.param-line {
+    width: 1rpx;
+    height: 48rpx;
+    background: #eef0f3;
+}
+
+.block {
+    margin: 24rpx 32rpx 0;
+    padding: 28rpx;
+    background: #ffffff;
+    border-radius: 20rpx;
+}
+
+.block-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-bottom: 8rpx;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    padding: 16rpx 0;
+}
+
+.step-no {
+    width: 40rpx;
+    height: 40rpx;
+    margin-right: 18rpx;
+    border-radius: 50%;
+    background: #e8f1ff;
+    color: #1554c0;
+    font-size: 22rpx;
+    font-weight: 700;
+    text-align: center;
+    line-height: 40rpx;
+    flex: none;
+}
+
+.step-text {
+    flex: 1;
+    font-size: 27rpx;
+    line-height: 1.6;
+    color: #3d454d;
+}
+
+.tip {
+    display: flex;
+    align-items: flex-start;
+    margin: 24rpx 32rpx 0;
+    padding: 24rpx 28rpx;
+    border-radius: 20rpx;
+    background: #fff6e8;
+}
+
+.tip-label {
+    flex: none;
+    margin-right: 16rpx;
+    padding: 2rpx 12rpx;
+    border-radius: 6rpx;
+    background: #ffb648;
+    color: #ffffff;
+    font-size: 21rpx;
+    font-weight: 700;
+}
+
+.tip-text {
+    flex: 1;
+    font-size: 25rpx;
+    line-height: 1.6;
+    color: #8a5a12;
+}
+
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+    background: rgba(244, 247, 251, 0.96);
+}

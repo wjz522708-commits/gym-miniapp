@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColorTop": "#1a73ff",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel"
+  }
+}

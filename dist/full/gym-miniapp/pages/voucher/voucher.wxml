@@ -1,0 +1,101 @@
+<view class="voucher">
+    <view class="v-intro">
+        <text class="v-intro-title">抖音 / 美团券自助核销</text>
+        <text class="v-intro-desc">在店里扫码或输入券码，核销成功后凭入场码进馆。一张券只能核销一次。</text>
+    </view>
+
+    <!-- 未登录 -->
+    <view class="v-login" wx:if="{{!signedIn}}" bindtap="goLogin">
+        <text class="v-login-text">登录后才能核销并保存记录</text>
+        <text class="v-login-btn">去登录 ›</text>
+    </view>
+
+    <!-- 平台 -->
+    <view class="v-sec">核销平台</view>
+    <view class="v-platforms">
+        <view
+            class="v-platform {{platformKey === item.key ? 'is-on' : ''}}"
+            wx:for="{{platforms}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="switchPlatform"
+        >
+            <view class="v-platform-badge" style="background: {{item.color}}">{{item.badge}}</view>
+            <text class="v-platform-name">{{item.name}}</text>
+            <view class="v-platform-dot" wx:if="{{platformKey === item.key}}"></view>
+        </view>
+    </view>
+
+    <!-- 券码 -->
+    <view class="v-sec">券码</view>
+    <view class="v-code-card">
+        <view class="v-code-row" wx:if="{{showInput}}">
+            <input
+                class="v-code-input"
+                type="number"
+                maxlength="20"
+                placeholder="{{platform.placeholder}}"
+                placeholder-class="v-code-ph"
+                bindinput="onCodeInput"
+                bindconfirm="submit"
+            />
+            <view class="v-scan" bindtap="onScan">
+                <image class="v-scan-icon" src="/assets/img/qa-qr.png" mode="aspectFit" />
+                <text class="v-scan-text">扫码</text>
+            </view>
+        </view>
+        <text class="v-code-hint">{{platform.hint}}</text>
+
+        <view
+            wx:if="{{gatewayReady}}"
+            class="v-submit {{redeeming ? 'is-busy' : ''}}"
+            bindtap="submit"
+        >{{redeeming ? '核销中…' : '立即核销'}}</view>
+        <view
+            wx:else
+            class="v-submit is-ghost {{redeeming ? 'is-busy' : ''}}"
+            bindtap="registerOnly"
+        >{{redeeming ? '提交中…' : '登记待核销'}}</view>
+
+        <view class="v-note" wx:if="{{!gatewayReady}}" bindtap="showGatewayHelp">
+            <text>还没接平台核销接口，现在只能登记 · 看怎么接 ›</text>
+        </view>
+    </view>
+
+    <!-- 结果 -->
+    <view class="v-result {{result.ok ? 'is-ok' : 'is-bad'}}" wx:if="{{result}}">
+        <view class="v-result-head">
+            <text class="v-result-title">{{result.title}}</text>
+            <text class="v-result-flag">{{result.ok ? '成功' : '未完成'}}</text>
+        </view>
+        <text class="v-result-desc">{{result.desc}}</text>
+    </view>
+
+    <!-- 记录 -->
+    <view class="v-sec-row">
+        <text class="v-sec">核销记录</text>
+        <text class="v-sec-more" bindtap="callGym">有问题？联系门店</text>
+    </view>
+
+    <view class="v-empty" wx:if="{{signedIn && !records.length && !recordsLoading}}">
+        <text>还没有核销记录</text>
+        <text class="v-empty-sub">核销过的券会显示在这里</text>
+    </view>
+    <view class="v-empty" wx:if="{{!signedIn}}">
+        <text>登录后显示你的核销记录</text>
+    </view>
+
+    <view class="v-record" wx:for="{{records}}" wx:key="id">
+        <view class="v-record-badge" style="background: {{item.color}}">{{item.badge}}</view>
+        <view class="v-record-main">
+            <text class="v-record-name">{{item.couponName}}</text>
+            <text class="v-record-sub">{{item.code}} · {{item.timeText}}</text>
+            <text class="v-record-msg" wx:if="{{item.message}}">{{item.message}}</text>
+        </view>
+        <text class="v-record-status {{item.isOk ? 'is-ok' : ''}}">{{item.statusText}}</text>
+    </view>
+
+    <view class="v-foot">
+        <text>券码核销成功后，直接用首页的入场码进馆</text>
+    </view>
+</view>

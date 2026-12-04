@@ -1,0 +1,31 @@
+<view class="page-plain coaches">
+    <view class="intro">
+        <text class="intro-title">按次预约，教练到馆带练</text>
+        <text class="intro-desc">自助场馆不设驻场教练，需要指导时按次预约，教练带教具到馆。</text>
+    </view>
+
+    <view class="list">
+        <view class="coach" wx:for="{{coaches}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="avatar">
+                <text class="avatar-text">{{item.initial}}</text>
+            </view>
+            <view class="grow">
+                <view class="coach-top">
+                    <text class="coach-name">{{item.name}}</text>
+                    <view class="coach-price">
+                        <text class="coach-rmb">¥</text>
+                        <text class="coach-num">{{item.price}}</text>
+                        <text class="coach-unit">/节</text>
+                    </view>
+                </view>
+                <text class="coach-title">{{item.title}}</text>
+                <text class="coach-meta">{{item.years}} 年教龄 · {{item.cert}}</text>
+                <view class="coach-tags">
+                    <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <text class="foot">课时费为演示数据，实际以门店报价为准</text>
+</view>

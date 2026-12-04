@@ -1,0 +1,16 @@
+# WorkBuddy 本地项目数据（含备案记录、后台信息，不入库）
+.workbuddy/
+*.genie
+*.privacy.json
+
+# 本地运行/上传的临时产物
+preview-result.txt
+upload-result.json
+
+# 依赖与日志
+node_modules/
+*.log
+
+# 系统文件
+Thumbs.db
+.DS_Store
