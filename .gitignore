@@ -13,6 +13,7 @@ upload-result.json
 *.pem
 *.key
 cert/
+.github-token
 
 # 依赖与日志
 node_modules/
